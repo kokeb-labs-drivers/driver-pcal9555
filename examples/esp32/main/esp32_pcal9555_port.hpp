@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file esp32_pcal9555_port.hpp
  * @brief ESP-IDF port for the PCAL9555 driver: i2c_master for the bus and ESP_LOG for the log

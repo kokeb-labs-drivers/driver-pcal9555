@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file test_diagnostics.cpp
  * @brief An absent chip (`NoDevice`), the bus line modes, the optional-hook concepts, raw register

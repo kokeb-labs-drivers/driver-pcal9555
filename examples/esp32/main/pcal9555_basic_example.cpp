@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file pcal9555_basic_example.cpp
  * @brief Initialise the expander from the menuconfig values, blink P0_0 and log the inputs.

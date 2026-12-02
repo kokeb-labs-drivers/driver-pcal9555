@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-pcal9555 authors
+
 """Facts the chip figures read from the driver source, so that a figure fails to build instead of drifting.
 
 Not a figure (the leading underscore keeps it out of the build); register-map.py, pin-write.py and start-up.py import

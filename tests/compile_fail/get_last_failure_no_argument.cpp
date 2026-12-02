@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file get_last_failure_no_argument.cpp
  * @brief Must NOT compile: a GetLastFailure hook with another parameter list is rejected, not

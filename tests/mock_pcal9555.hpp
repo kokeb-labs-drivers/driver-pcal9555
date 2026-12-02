@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file mock_pcal9555.hpp
  * @brief A protocol model of the PCA9555 / PCAL9555A for the host tests, plus the mock ports in

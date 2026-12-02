@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file log_one_argument.cpp
  * @brief Must NOT compile: a Log hook without the level is rejected, not silently ignored

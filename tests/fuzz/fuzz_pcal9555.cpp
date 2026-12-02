@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file fuzz_pcal9555.cpp
  * @brief Fuzz target: the driver over an I2C bus whose behaviour the fuzzer controls.

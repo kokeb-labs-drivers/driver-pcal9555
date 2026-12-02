@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-pcal9555 authors
+
 """The register map: every register pair by command byte, who owns it in the driver, and its power-up value.
 
 Reads: One card per register pair, in command-byte order; port 0 is the even byte, port 1 the odd one. The top band

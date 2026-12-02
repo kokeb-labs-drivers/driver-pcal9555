@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-pcal9555 authors
 # A project outside the source tree that uses only the installed package:
 # find_package(pcal9555) and pcal9555::pcal9555. Run by tests/check_install.cmake.
 cmake_minimum_required(VERSION 3.16)
