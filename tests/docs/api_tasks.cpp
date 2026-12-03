@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file api_tasks.cpp
  * @brief The API guide's and the Agile I/O page's examples, compiled by the host build (never run).

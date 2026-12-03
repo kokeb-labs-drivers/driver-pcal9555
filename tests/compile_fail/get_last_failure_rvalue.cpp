@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file get_last_failure_rvalue.cpp
  * @brief Must NOT compile: a GetLastFailure hook that takes an rvalue reference could never report

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-pcal9555 authors
+
 """What one pin call does: compute from the driver's copy, write the pair, read it back, and what each outcome leaves.
 
 Reads: Top to bottom on the left, the steps of SetOutputs(); the other pin setters take the same path to their own

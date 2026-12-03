@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file test_pcal9555.cpp
  * @brief Driver behaviour over the protocol model: lifecycle, presence and identity checks,

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file mock_pcal9555_bus.hpp
  * @brief I2C mock ports over the protocol model. The transaction decoding here is the only

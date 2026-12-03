@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pcal9555 authors
 /**
  * @file test_version.cpp
  * @brief The version getters follow the generated pcal9555_version.h, so they cannot drift from

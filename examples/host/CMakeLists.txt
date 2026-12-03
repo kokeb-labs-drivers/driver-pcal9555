@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-pcal9555 authors
 # =============================================================================
 # PCAL9555 driver: host example (any PC, no hardware)
 # =============================================================================
