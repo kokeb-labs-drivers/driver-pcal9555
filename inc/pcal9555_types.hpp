@@ -47,7 +47,8 @@ enum class [[nodiscard]] Error : uint8_t {
   DeviceIdMismatch = 5, ///< At start-up, something answers at the address but is not the
                         ///< configured part: a register read back differently after
                         ///< `EnsureInitialized()` wrote it, or a reserved bit of the PCAL9555A
-                        ///< output port configuration register read 1.
+                        ///< output port configuration register read 1. Not for a bus that reads
+                        ///< all ones or all zeros: that is `NoDevice`.
   Crc = 6,              ///< Not returned by this driver (I2C transfers carry no CRC).
   Busy = 7,             ///< Not returned by this driver (the chip has no busy state).
   DeviceFault = 8,      ///< Not returned by this driver (the chip reports no faults).
@@ -61,7 +62,9 @@ enum class [[nodiscard]] Error : uint8_t {
   NoDevice = 17,      ///< Nothing acknowledged the address byte: no chip at the address, or it
                       ///< is unpowered. Needs a port with the optional `GetLastFailure()` hook,
                       ///< which tells an address NACK from other failures; without it this is
-                      ///< `Bus`.
+                      ///< `Bus`. At start-up also when the identity pattern reads back all
+                      ///< ones or all zeros: a floating or shorted bus that acknowledges
+                      ///< anything, which no part answers with.
   DeviceReset = 18,   ///< A running driver found the chip back at its power-up values: a supply
                       ///< dip below the power-on reset voltage reset every register (section
                       ///< 6.4, table 4). Nothing was written; the driver is uninitialised, so

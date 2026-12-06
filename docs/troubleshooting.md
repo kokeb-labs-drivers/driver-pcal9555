@@ -23,6 +23,10 @@ Nothing acknowledged the address: the port's `GetLastFailure()` saw the address 
 the expander, then A2, A1 and A0 against the address you passed (`AddressFromPins(a2, a1, a0)`). A port without
 `GetLastFailure()` reports the same fault as `Bus`.
 
+The same status comes at start-up when something acknowledges the address but the identity pattern reads back all
+ones or all zeros: a floating SDA or a bus that a shorted device holds, with no register behind
+it. Check the supply and the pull-ups as above.
+
 ## EnsureInitialized returns Bus
 
 The port reported a failure: its `EnsureInitialized()` returned `false`, or a transfer did. Without the optional

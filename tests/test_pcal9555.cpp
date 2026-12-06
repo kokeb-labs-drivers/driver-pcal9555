@@ -297,6 +297,13 @@ TEST_CASE("Reserved bits of 0x4F reading 1 is DeviceIdMismatch") {
   CHECK(!io.IsInitialized());
 }
 
+TEST_CASE("An identity pattern that reads back as another value is DeviceIdMismatch") {
+  FullPort port;
+  port.state.chip.stuck_register = reg::kPolarityPort0 + 1; // reads 0x55 00, neither ones nor zeros
+  pcal9555::PCAL9555<FullPort> io(port, pcal9555::kI2cAddress, Pcal());
+  CHECK_EQ(io.EnsureInitialized().error, Error::DeviceIdMismatch);
+}
+
 TEST_CASE("A register that does not hold what was written is DeviceIdMismatch") {
   for (const int stuck :
        {int{reg::kOutputPort0}, int{reg::kConfigPort0 + 1}, int{reg::kPullSelect0},

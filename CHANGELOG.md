@@ -13,6 +13,9 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- A floating or shorted bus is `NoDevice` at start-up, also with a port that has no `GetLastFailure()`: when the
+  identity pattern reads back all ones or all zeros `EnsureInitialized()` returns `NoDevice`
+  instead of `DeviceIdMismatch`. Any other wrong identity stays `DeviceIdMismatch` (status 5).
 - The repository moved to kokeb-labs-drivers; URLs follow.
 - Hardware page: the pinout, the block diagram and the application circuit are now figures drawn from
   `docs/hardware.yml`, which also generates the pin table (replacing the hand-written one) and the parts table.

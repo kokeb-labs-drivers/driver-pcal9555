@@ -93,6 +93,11 @@ Result<void> PCAL9555<Port>::checkPresence() noexcept {
   if (!back) {
     return fail(back.error, "pcal9555: the identity pattern could not be read back");
   }
+  // All ones or all zeros is what a floating or shorted bus gives, and the pattern is neither: no
+  // device answered, whatever acknowledged the address.
+  if ((back.value == 0xFFFFU) || (back.value == 0x0000U)) {
+    return fail(Error::NoDevice, "pcal9555: the identity pattern reads all ones or all zeros");
+  }
   if (back.value != reg::kIdentityPattern) {
     return fail(Error::DeviceIdMismatch, "pcal9555: the identity pattern read back differently");
   }

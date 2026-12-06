@@ -15,7 +15,8 @@
  * the line, when one breaks:
  *
  * - a failed call returns an `Error` the enum defines, and `T{}`;
- * - `NoDevice` only when the port reported the last failed transfer as an address NACK;
+ * - `NoDevice` only when the port reported the last failed transfer as an address NACK, or when a
+ *   start-up read back the identity pattern as all ones or all zeros;
  * - before `EnsureInitialized()` succeeds, no call makes a transaction: reads and pin calls return
  *   `NotInitialized`, `ApplyConfig()` only stores the configuration;
  * - `InvalidArgument` and `Unsupported` mean nothing was sent;
@@ -290,7 +291,9 @@ void RunOne(Driver& d, FuzzPort& port, Input& in) noexcept {
   case 0: {
     const auto r = d.EnsureInitialized();
     Check(KnownError(r.error) && r.ok() == d.IsInitialized());
-    Check(r.error != Error::NoDevice || port.LastWasAddressNack());
+    // Without an address NACK, NoDevice is the identity pattern reading back all ones or zeros:
+    // the presence read, the pattern write and its read-back were all sent.
+    Check(r.error != Error::NoDevice || port.LastWasAddressNack() || (!was_up && sent() >= 3));
     if (was_up) {
       Check(r.ok() && sent() == 0);
     }

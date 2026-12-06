@@ -164,7 +164,11 @@ TEST_CASE("A floating, stuck or deaf bus never passes the start") {
       port.state.chip.deaf_value = fixed;
       pcal9555::PCAL9555<FullPort> io(port, pcal9555::kI2cAddress, c);
       const Error e = io.EnsureInitialized().error;
-      CHECK(e == Error::DeviceIdMismatch);
+      // All ones or all zeros is no device, not another part. The one exception: a PCAL9555A
+      // configuration reading 0xFF at 0x4F, which is also what a PCA9555 that aliases the command
+      // gives, so the reserved-bit check names it before the pattern is written.
+      const bool agile_ff = (c.variant == pcal9555::Variant::Pcal9555a) && (fixed == 0xFF);
+      CHECK(e == (agile_ff ? Error::DeviceIdMismatch : Error::NoDevice));
       CHECK(!io.IsInitialized());
     }
   }
