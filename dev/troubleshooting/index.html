@@ -1216,6 +1216,9 @@
 <p>Nothing acknowledged the address: the port's <code>GetLastFailure()</code> saw the address byte NACKed. Check the supply of
 the expander, then A2, A1 and A0 against the address you passed (<code>AddressFromPins(a2, a1, a0)</code>). A port without
 <code>GetLastFailure()</code> reports the same fault as <code>Bus</code>.</p>
+<p>The same status comes at start-up when something acknowledges the address but the identity pattern reads back all
+ones or all zeros: a floating SDA or a bus that a shorted device holds, with no register behind
+it. Check the supply and the pull-ups as above.</p>
 <h2 id="ensureinitialized-returns-bus">EnsureInitialized returns Bus<a class="headerlink" href="#ensureinitialized-returns-bus" title="Permanent link">&para;</a></h2>
 <p>The port reported a failure: its <code>EnsureInitialized()</code> returned <code>false</code>, or a transfer did. Without the optional
 <code>GetLastFailure()</code> hook the driver cannot tell a NACK from a bus error, so the first transfer failing usually

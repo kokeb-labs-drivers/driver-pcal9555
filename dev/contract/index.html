@@ -1064,9 +1064,11 @@ this page states only what is specific to it. A change to anything here is a bre
 <li>The constructor is <code>noexcept</code>, stores the port, the address and the <code>Config</code>, does no I/O and cannot fail.</li>
 <li><code>EnsureInitialized()</code> is the only start-up call. Its first call validates the stored <code>Config</code> and the address
   (no I/O when either is wrong), brings the bus up, checks that a part answers (and, for a PCAL9555A, that the
-  reserved bits of 0x4F read 0), writes the identity pattern 0x55AA to the polarity inversion pair and reads it
-  back, writes every register the driver owns and reads each back. On any failure the
-  driver stays uninitialised and the next call starts again from the beginning. Once it has succeeded it returns
+  reserved bits of 0x4F read 0), writes the identity pattern 0x55AA to the polarity inversion pair and
+  reads it back (all ones or all zeros is <code>NoDevice</code>, anything else that differs is <code>DeviceIdMismatch</code>), writes every
+  register the driver owns and reads each back. The <code>NoDevice</code> rule is the driver's own inference, not a datasheet
+  section: no part answers a pattern with all ones or all zeros. On any failure the driver stays uninitialised and the
+  next call starts again from the beginning. Once it has succeeded it returns
   <code>Ok</code> at once with no I/O.</li>
 <li>Every call that touches the chip returns <code>Error::NotInitialized</code> before <code>EnsureInitialized()</code> succeeds. No call
   starts, resets or reconfigures the chip as a side effect.</li>
@@ -1117,7 +1119,7 @@ this page states only what is specific to it. A change to anything here is a bre
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Top to bottom on the left, the steps of the first EnsureInitialized() call; once it has succeeded, the call returns Ok at once with no I/O. The configuration and the address are checked before any I/O. Then the port brings the bus up, and the presence check reads the input ports; on a PCAL9555A it also reads 0x4F, whose reserved bits must be 0. Every register the driver owns is then written, in the order the code uses: on a PCAL9555A the Agile I/O bank first and 0x4F after it, then the output values before the directions, so a new output starts at its configured level. Every register is read back, unconditionally; a register that does not hold what was written means another part answers. Each card on the right is the error a step returns. After any failure the driver stays uninitialised and the next call starts again at the top.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9439852f611ffdfa7ea2d2228ca4b1d31a946626/src/pcal9555.ipp"><code>src/pcal9555.ipp</code></a> <code>EnsureInitialized, initialize, checkPresence, writeAll, verifyAll</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9439852f611ffdfa7ea2d2228ca4b1d31a946626/inc/pcal9555.hpp"><code>inc/pcal9555.hpp</code></a> <code>StandardPairs, AgilePairs</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9439852f611ffdfa7ea2d2228ca4b1d31a946626/inc/pcal9555_types.hpp"><code>inc/pcal9555_types.hpp</code></a> <code>Validate, kMinI2cAddress, kMaxI2cAddress</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9439852f611ffdfa7ea2d2228ca4b1d31a946626/inc/pcal9555_registers.hpp"><code>inc/pcal9555_registers.hpp</code></a> <code>register constants</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9439852f611ffdfa7ea2d2228ca4b1d31a946626/docs/diagrams/figures/start-up.py"><code>docs/diagrams/figures/start-up.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/5a6dde0ecd2094b48f8f9ab785ab7cc5f729e43e/src/pcal9555.ipp"><code>src/pcal9555.ipp</code></a> <code>EnsureInitialized, initialize, checkPresence, writeAll, verifyAll</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/5a6dde0ecd2094b48f8f9ab785ab7cc5f729e43e/inc/pcal9555.hpp"><code>inc/pcal9555.hpp</code></a> <code>StandardPairs, AgilePairs</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/5a6dde0ecd2094b48f8f9ab785ab7cc5f729e43e/inc/pcal9555_types.hpp"><code>inc/pcal9555_types.hpp</code></a> <code>Validate, kMinI2cAddress, kMaxI2cAddress</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/5a6dde0ecd2094b48f8f9ab785ab7cc5f729e43e/inc/pcal9555_registers.hpp"><code>inc/pcal9555_registers.hpp</code></a> <code>register constants</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/5a6dde0ecd2094b48f8f9ab785ab7cc5f729e43e/docs/diagrams/figures/start-up.py"><code>docs/diagrams/figures/start-up.py</code></a>.</p>
 </details>
 <h2 id="depends-on">Depends on<a class="headerlink" href="#depends-on" title="Permanent link">&para;</a></h2>
 <table>
@@ -1223,7 +1225,7 @@ report a lost write (<code>WriteMismatch</code>), an absent chip (<code>NoDevice
 <tr>
 <td><code>NoDevice</code></td>
 <td>17</td>
-<td>Any call that makes a transfer, when the port's <code>GetLastFailure()</code> reports that nothing acknowledged the address: no chip, or an unpowered one</td>
+<td>Any call that makes a transfer, when the port's <code>GetLastFailure()</code> reports that nothing acknowledged the address: no chip, or an unpowered one; also <code>EnsureInitialized()</code> when the identity pattern reads back all ones or all zeros</td>
 </tr>
 <tr>
 <td><code>DeviceReset</code></td>

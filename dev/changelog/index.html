@@ -1165,6 +1165,9 @@ affected API.</p>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>A floating or shorted bus is <code>NoDevice</code> at start-up, also with a port that has no <code>GetLastFailure()</code>: when the
+  identity pattern reads back all ones or all zeros <code>EnsureInitialized()</code> returns <code>NoDevice</code>
+  instead of <code>DeviceIdMismatch</code>. Any other wrong identity stays <code>DeviceIdMismatch</code> (status 5).</li>
 <li>The repository moved to kokeb-labs-drivers; URLs follow.</li>
 <li>Hardware page: the pinout, the block diagram and the application circuit are now figures drawn from
   <code>docs/hardware.yml</code>, which also generates the pin table (replacing the hand-written one) and the parts table.
