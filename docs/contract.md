@@ -21,9 +21,11 @@ this page states only what is specific to it. A change to anything here is a bre
 - The constructor is `noexcept`, stores the port, the address and the `Config`, does no I/O and cannot fail.
 - `EnsureInitialized()` is the only start-up call. Its first call validates the stored `Config` and the address
   (no I/O when either is wrong), brings the bus up, checks that a part answers (and, for a PCAL9555A, that the
-  reserved bits of 0x4F read 0), writes the identity pattern 0x55AA to the polarity inversion pair and reads it
-  back, writes every register the driver owns and reads each back. On any failure the
-  driver stays uninitialised and the next call starts again from the beginning. Once it has succeeded it returns
+  reserved bits of 0x4F read 0), writes the identity pattern 0x55AA to the polarity inversion pair and
+  reads it back (all ones or all zeros is `NoDevice`, anything else that differs is `DeviceIdMismatch`), writes every
+  register the driver owns and reads each back. The `NoDevice` rule is the driver's own inference, not a datasheet
+  section: no part answers a pattern with all ones or all zeros. On any failure the driver stays uninitialised and the
+  next call starts again from the beginning. Once it has succeeded it returns
   `Ok` at once with no I/O.
 - Every call that touches the chip returns `Error::NotInitialized` before `EnsureInitialized()` succeeds. No call
   starts, resets or reconfigures the chip as a side effect.
@@ -112,7 +114,7 @@ report a lost write (`WriteMismatch`), an absent chip (`NoDevice`) and a power-o
 | `DeviceFault` | 8 | Not returned by this driver |
 | `Unsupported` | 9 | An Agile I/O call, or an Agile I/O `Config` field, on a driver configured for the PCA9555 |
 | `WriteMismatch` | 16 | After the start, a register read back differently from what a setter or `ApplyConfig()` just wrote: the chip acknowledged the write and lost it (setters only with `Verify::ReadBack`) |
-| `NoDevice` | 17 | Any call that makes a transfer, when the port's `GetLastFailure()` reports that nothing acknowledged the address: no chip, or an unpowered one |
+| `NoDevice` | 17 | Any call that makes a transfer, when the port's `GetLastFailure()` reports that nothing acknowledged the address: no chip, or an unpowered one; also `EnsureInitialized()` when the identity pattern reads back all ones or all zeros |
 | `DeviceReset` | 18 | `CheckForReset()`, `SetDirection()`, `ApplyConfig()`, or a setter about to rewrite the register the reset check reads, found that register at its power-up value while the copy says otherwise: a power-on reset (or a dropped write to it). Nothing was written; the driver is uninitialised |
 
 The [API guide](api-guide.md#handle-errors) says what to do about each.

@@ -41,10 +41,8 @@ public:
 int main() {
   NullPort port;
   pcal9555::PCAL9555<NullPort> io(port);
-  // The registers read back 0 instead of the power-up values written, so EnsureInitialized() must
-  // fail with DeviceIdMismatch: proof the template compiled and ran.
+  // The identity pattern reads back as all zeros, so EnsureInitialized() must fail with NoDevice:
+  // proof the template compiled and ran.
   const auto r = io.EnsureInitialized();
-  return (r.error == pcal9555::Error::DeviceIdMismatch && pcal9555::GetDriverVersion()[0] != '\0')
-             ? 0
-             : 1;
+  return (r.error == pcal9555::Error::NoDevice && pcal9555::GetDriverVersion()[0] != '\0') ? 0 : 1;
 }

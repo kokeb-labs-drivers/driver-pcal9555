@@ -43,7 +43,10 @@ The constructor stores the port, the address and the configuration and does no I
 one way to start the chip. Its first call checks the configuration (`Validate()`) and the address, brings the bus
 up, reads the input ports to see that a part ACKs, on a PCAL9555A reads 0x4F and checks that its reserved bits are
 0, then writes every register of the configuration and reads each back. A register that does not hold what was
-written means another part answers at the address: `DeviceIdMismatch`.
+written means another part answers at the address: `DeviceIdMismatch`. A bus that reads all ones or all zeros
+where the identity pattern should be is not a part at all: `NoDevice`, the same status as an address NACK. (A
+PCAL9555A configuration that reads 0xFF at 0x4F is `DeviceIdMismatch`: a PCA9555 that aliases the command reads the
+same, and the check cannot tell them apart without a write.)
 
 Once it has succeeded, `EnsureInitialized()` returns `Ok` at once with no I/O, so a caller (or a handler that owns
 the driver) can call it before every use. After a failure the driver stays uninitialised and the next call starts
