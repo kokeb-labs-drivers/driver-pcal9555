@@ -15,7 +15,7 @@ site_name: PCAL9555 Driver
 site_description: >-
   C++20 driver for the PCA9555 and PCAL9555A 16-bit I2C GPIO expanders.
 repo_url: https://github.com/kokeb-labs-drivers/driver-pcal9555
-copyright: Copyright (c) 2026 The driver-pcal9555 authors
+copyright: Copyright (c) 2026 Kokeb Labs
 docs_dir: ../docs
 # Repository knowledge pages, managed by the template: read in the repository, linked from the skills, not in the site.
 not_in_nav: |

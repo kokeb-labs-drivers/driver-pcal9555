@@ -12,7 +12,7 @@ description: "C++20 driver for the PCA9555 and PCAL9555A 16-bit I2C GPIO expande
 include_root: null
 org: "kokeb-labs-drivers"
 repo: "driver-pcal9555"
-author: "The driver-pcal9555 authors"
+author: "Kokeb Labs"
 license: "MIT"
 datasheet: null
 platforms: [host, esp32]

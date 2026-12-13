@@ -1,7 +1,7 @@
 /**
  * @file pcal9555_detail.hpp
  * @brief Compile-time helpers of the PCAL9555 driver: exact hook matching and enumeration checks.
- * @copyright Copyright (c) 2026 The driver-pcal9555 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Everything here is `constexpr` or used only in unevaluated operands, so it adds no code to the

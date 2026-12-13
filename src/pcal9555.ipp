@@ -1,7 +1,7 @@
 /**
  * @file pcal9555.ipp
  * @brief PCAL9555 driver implementation, included by `pcal9555.hpp`.
- * @copyright Copyright (c) 2026 The driver-pcal9555 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Section numbers refer to the NXP PCAL9555A data sheet, Rev. 2 (19 December 2014).
  */
