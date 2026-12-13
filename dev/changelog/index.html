@@ -1165,6 +1165,8 @@ affected API.</p>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>plan-driver skill: the driver stands on its own.</strong> The plan no longer surveys kb-core or proposes
+  concepts to it; section 5 lists what the driver asks of its own port and board instead.</li>
 <li>A floating or shorted bus is <code>NoDevice</code> at start-up, also with a port that has no <code>GetLastFailure()</code>: when the
   identity pattern reads back all ones or all zeros <code>EnsureInitialized()</code> returns <code>NoDevice</code>
   instead of <code>DeviceIdMismatch</code>. Any other wrong identity stays <code>DeviceIdMismatch</code> (status 5).</li>
