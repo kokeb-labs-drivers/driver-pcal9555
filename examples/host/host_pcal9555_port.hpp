@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pcal9555 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file host_pcal9555_port.hpp
  * @brief The host port: the driver's bus hooks over a simulated PCAL9555A, so the example runs on

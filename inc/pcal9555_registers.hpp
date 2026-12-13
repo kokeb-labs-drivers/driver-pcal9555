@@ -1,7 +1,7 @@
 /**
  * @file pcal9555_registers.hpp
  * @brief PCA9555 / PCAL9555A register map: command bytes, fields and power-up defaults.
- * @copyright Copyright (c) 2026 The driver-pcal9555 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Section and table numbers refer to the NXP PCAL9555A data sheet, Rev. 2 (section 6.2, table 4)

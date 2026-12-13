@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-pcal9555 authors
+# Copyright (c) 2026 Kokeb Labs
 
 """Facts the chip figures read from the driver source, so that a figure fails to build instead of drifting.
 

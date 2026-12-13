@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-pcal9555 authors
+# Copyright (c) 2026 Kokeb Labs
 
 """What one pin call does: compute from the driver's copy, write the pair, read it back, and what each outcome leaves.
 

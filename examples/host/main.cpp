@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pcal9555 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file main.cpp
  * @brief The PCAL9555 driver on your PC: drive outputs and read inputs of a simulated PCAL9555A.

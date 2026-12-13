@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-pcal9555 authors
+# Copyright (c) 2026 Kokeb Labs
 # =============================================================================
 # PCAL9555 driver: ESP-IDF examples (ESP32-C6)
 # =============================================================================

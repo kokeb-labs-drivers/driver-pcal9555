@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pcal9555 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_failed_writes.cpp
  * @brief A write whose transfer failed may still have reached the chip.

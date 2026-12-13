@@ -1,7 +1,7 @@
 /**
  * @file pcal9555_types.hpp
  * @brief Public types of the PCAL9555 driver: errors, `Result<T>`, pins and configuration.
- * @copyright Copyright (c) 2026 The driver-pcal9555 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Everything here is plain data with no platform dependency, so handlers, tests and tools can

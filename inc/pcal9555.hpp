@@ -1,7 +1,7 @@
 /**
  * @file pcal9555.hpp
  * @brief PCAL9555 driver: the one header to include.
- * @copyright Copyright (c) 2026 The driver-pcal9555 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `pcal9555::PCAL9555<Port>` drives one NXP PCA9555 or PCAL9555A 16-bit I2C GPIO expander through

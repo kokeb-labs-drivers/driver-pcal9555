@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pcal9555 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_reset.cpp
  * @brief A power-on reset in the middle of a session (section 6.4, table 4) and the interrupt
