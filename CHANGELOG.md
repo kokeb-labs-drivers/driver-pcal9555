@@ -13,6 +13,8 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes
+  concepts to it; section 5 lists what the driver asks of its own port and board instead.
 - A floating or shorted bus is `NoDevice` at start-up, also with a port that has no `GetLastFailure()`: when the
   identity pattern reads back all ones or all zeros `EnsureInitialized()` returns `NoDevice`
   instead of `DeviceIdMismatch`. Any other wrong identity stays `DeviceIdMismatch` (status 5).
