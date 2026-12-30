@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
 
     
       
@@ -998,7 +998,7 @@
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Top to bottom, each arrow is a call. Your application calls one object, whose public calls are listed from the umbrella header in inc/. The core turns each call into register reads and writes and hands them to the port contract (the CRTP base in inc/*_interface.hpp), which forwards them, at compile time, to the hooks of the port class you write; your port moves the bytes on the bus. The notes on the right say which layers stay the same on every MCU and which one you write. A library without a port contract has only the first two layers.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555.hpp"><code>inc/pcal9555.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555_i2c_interface.hpp"><code>inc/pcal9555_i2c_interface.hpp</code></a> <code>I2cInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555.hpp"><code>inc/pcal9555.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555_i2c_interface.hpp"><code>inc/pcal9555_i2c_interface.hpp</code></a> <code>I2cInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
 </details>
 <h2 id="layers">Layers<a class="headerlink" href="#layers" title="Permanent link">&para;</a></h2>
 <table>
@@ -1012,17 +1012,17 @@
 <tbody>
 <tr>
 <td>Core</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555.hpp"><code>inc/pcal9555.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/src/pcal9555.ipp"><code>src/pcal9555.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555.hpp"><code>inc/pcal9555.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/src/pcal9555.ipp"><code>src/pcal9555.ipp</code></a></td>
 <td>Lifecycle, the copy of the registers, presence and identity checks, write order, errors</td>
 </tr>
 <tr>
 <td>Types and registers</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555_types.hpp"><code>inc/pcal9555_types.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555_registers.hpp"><code>inc/pcal9555_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555_types.hpp"><code>inc/pcal9555_types.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555_registers.hpp"><code>inc/pcal9555_registers.hpp</code></a></td>
 <td><code>Error</code>, <code>Result&lt;T&gt;</code>, <code>Config</code>, <code>Validate()</code>, pin helpers; the register map</td>
 </tr>
 <tr>
 <td>Port contract</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555_i2c_interface.hpp"><code>inc/pcal9555_i2c_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555_i2c_interface.hpp"><code>inc/pcal9555_i2c_interface.hpp</code></a></td>
 <td>The CRTP base, the <code>I2cPort</code> concept, the register framing</td>
 </tr>
 <tr>
@@ -1032,7 +1032,7 @@
 </tr>
 <tr>
 <td>Kconfig layer</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555_kconfig.hpp"><code>inc/pcal9555_kconfig.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555_kconfig.hpp"><code>inc/pcal9555_kconfig.hpp</code></a></td>
 <td>Optional: a <code>Config</code> from ESP-IDF menuconfig</td>
 </tr>
 </tbody>
@@ -1048,6 +1048,26 @@
 <p>Participants, left to right: Your code, PCAL9555<Port> and Your port. The steps run from top to bottom. Your code sends SetOutputs(PinMask(3), false) to PCAL9555<Port>. A note over PCAL9555<Port> says: initialised? mask not 0?. A note over PCAL9555<Port> says: new output pair from the copy: 0xFFF7. PCAL9555<Port> sends Write(0x20, [0x02, 0xF7, 0xFF]) to Your port. Your port returns true to PCAL9555<Port>. A note over PCAL9555<Port> says: copy updated. PCAL9555<Port> returns Result<void>{Ok} to Your code.</p>
 <p>Drawn from: <a href="../model/one-call-through-the-layers.seq.yml"><code>docs/model/one-call-through-the-layers.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-one-call-through-the-layers-1" aria-label="Participants of the figure">
+<li data-layer="app"><span><b>Your code</b></span></li>
+<li data-layer="core"><span><b>PCAL9555&lt;Port&gt;</b></span></li>
+<li data-layer="port"><span><b>Your port</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-one-call-through-the-layers-1">
+<div class="kb-tour__step" data-layer="app core"><p><strong>Your code</strong> calls <strong>PCAL9555&lt;Port&gt;</strong>: <code>SetOutputs(PinMask(3), false)</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PCAL9555&lt;Port&gt;</strong> and <strong>Your port</strong>: initialised? mask not 0?</p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PCAL9555&lt;Port&gt;</strong> and <strong>Your port</strong>: new output pair from the copy: 0xFFF7</p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PCAL9555&lt;Port&gt;</strong> calls <strong>Your port</strong>: <code>Write(0x20, [0x02, 0xF7, 0xFF])</code></p></div>
+<div class="kb-tour__step" data-layer="port core"><p><strong>Your port</strong> answers <strong>PCAL9555&lt;Port&gt;</strong> with <code>true</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PCAL9555&lt;Port&gt;</strong> and <strong>Your port</strong>: copy updated</p></div>
+<div class="kb-tour__step" data-layer="core app"><p><strong>PCAL9555&lt;Port&gt;</strong> answers <strong>Your code</strong> with <code>Result&lt;void&gt;{Ok}</code></p></div>
+</div>
+</div>
+</details>
+
 <h2 id="design-choices">Design choices<a class="headerlink" href="#design-choices" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>CRTP, not virtual functions.</strong> The port is a template parameter constrained by the <code>I2cPort</code> concept, so every
@@ -1076,19 +1096,19 @@
 <tbody>
 <tr>
 <td>The public API</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555.hpp"><code>inc/pcal9555.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555.hpp"><code>inc/pcal9555.hpp</code></a></td>
 </tr>
 <tr>
 <td>How a call is implemented</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/src/pcal9555.ipp"><code>src/pcal9555.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/src/pcal9555.ipp"><code>src/pcal9555.ipp</code></a></td>
 </tr>
 <tr>
 <td>Register addresses and bits</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555_registers.hpp"><code>inc/pcal9555_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555_registers.hpp"><code>inc/pcal9555_registers.hpp</code></a></td>
 </tr>
 <tr>
 <td>The port contract</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/53c4d7028951a915122ca15545c62ac07e375ac4/inc/pcal9555_i2c_interface.hpp"><code>inc/pcal9555_i2c_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pcal9555/blob/9a18f5966b4347fe5f617fccaebf70dedf2b5c2a/inc/pcal9555_i2c_interface.hpp"><code>inc/pcal9555_i2c_interface.hpp</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1215,7 +1235,7 @@
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");
