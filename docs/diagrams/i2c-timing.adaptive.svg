@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1673" viewBox="0 0 640 1673" role="img" aria-labelledby="i2c-timing-title i2c-timing-desc" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" class="fk">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1673" viewBox="0 0 640 1673" role="img" aria-labelledby="i2c-timing-title i2c-timing-desc" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" class="fk">
 <title id="i2c-timing-title">I2C timing in Fast-mode</title>
 <desc id="i2c-timing-desc">I2C timing of the PCAL9555A in Fast-mode: the start condition, the address byte with the read bit, the acknowledge and the stop condition, with the bus free, start, clock, setup, valid and stop times of the data sheet.</desc>
 <style>
-.fk{--fk-blue-strong:#2563EB;--fk-blue-text:#1E429F;--fk-blue-tint:#EAF2FF;--fk-brand-text:#7A360E;--fk-canvas:#FFFFFF;--fk-frame:#E2E7EE;--fk-hair:#E2E7EE;--fk-ink:#0E1726;--fk-ink2:#2B3442;--fk-muted:#566070;--fk-rail:#7C8798;--fk-slate-soft:#CBD5E1;--fk-slate-strong:#64748B;--fk-slate-text:#334155;--fk-slate-tint:#F1F4F8;}
-@media (prefers-color-scheme:dark){.fk{--fk-blue-strong:#60A5FA;--fk-blue-text:#BFDBFE;--fk-blue-tint:#13233A;--fk-brand-text:#F8D27A;--fk-canvas:#0E131A;--fk-frame:#283241;--fk-hair:#252F3C;--fk-ink:#E8EDF3;--fk-ink2:#D2DAE4;--fk-muted:#9AA6B5;--fk-rail:#6C7889;--fk-slate-soft:#3A4656;--fk-slate-strong:#94A3B8;--fk-slate-text:#E2E8F0;--fk-slate-tint:#1B232E;}}
-:root[data-theme="dark"] .fk,[data-md-color-scheme="slate"] .fk{--fk-blue-strong:#60A5FA;--fk-blue-text:#BFDBFE;--fk-blue-tint:#13233A;--fk-brand-text:#F8D27A;--fk-canvas:#0E131A;--fk-frame:#283241;--fk-hair:#252F3C;--fk-ink:#E8EDF3;--fk-ink2:#D2DAE4;--fk-muted:#9AA6B5;--fk-rail:#6C7889;--fk-slate-soft:#3A4656;--fk-slate-strong:#94A3B8;--fk-slate-text:#E2E8F0;--fk-slate-tint:#1B232E;}
-:root[data-theme="light"] .fk,[data-md-color-scheme="default"] .fk{--fk-blue-strong:#2563EB;--fk-blue-text:#1E429F;--fk-blue-tint:#EAF2FF;--fk-brand-text:#7A360E;--fk-canvas:#FFFFFF;--fk-frame:#E2E7EE;--fk-hair:#E2E7EE;--fk-ink:#0E1726;--fk-ink2:#2B3442;--fk-muted:#566070;--fk-rail:#7C8798;--fk-slate-soft:#CBD5E1;--fk-slate-strong:#64748B;--fk-slate-text:#334155;--fk-slate-tint:#F1F4F8;}
+.fk{--fk-blue-strong:#1C5FD6;--fk-blue-text:#1D4A9E;--fk-blue-tint:#EAF1FD;--fk-brand-text:#5A420D;--fk-canvas:#FFFFFF;--fk-frame:#D6D5D1;--fk-hair:#D6D5D1;--fk-ink:#0B0B0C;--fk-ink2:#33332F;--fk-muted:#4D4C4A;--fk-rail:#6A6967;--fk-slate-soft:#CFCEC9;--fk-slate-strong:#6A6967;--fk-slate-text:#33332F;--fk-slate-tint:#F2F1EC;}
+@media (prefers-color-scheme:dark){.fk{--fk-blue-strong:#7CB4F0;--fk-blue-text:#C9DFF9;--fk-blue-tint:#14253A;--fk-brand-text:#F0CB6E;--fk-canvas:#0B0B0C;--fk-frame:#33332F;--fk-hair:#33332F;--fk-ink:#F7F6F2;--fk-ink2:#D6D5D1;--fk-muted:#B4B3AF;--fk-rail:#8D8C89;--fk-slate-soft:#4D4C4A;--fk-slate-strong:#8D8C89;--fk-slate-text:#D6D5D1;--fk-slate-tint:#232321;}}
+:root[data-theme="dark"] .fk,[data-md-color-scheme="slate"] .fk{--fk-blue-strong:#7CB4F0;--fk-blue-text:#C9DFF9;--fk-blue-tint:#14253A;--fk-brand-text:#F0CB6E;--fk-canvas:#0B0B0C;--fk-frame:#33332F;--fk-hair:#33332F;--fk-ink:#F7F6F2;--fk-ink2:#D6D5D1;--fk-muted:#B4B3AF;--fk-rail:#8D8C89;--fk-slate-soft:#4D4C4A;--fk-slate-strong:#8D8C89;--fk-slate-text:#D6D5D1;--fk-slate-tint:#232321;}
+:root[data-theme="light"] .fk,[data-md-color-scheme="default"] .fk{--fk-blue-strong:#1C5FD6;--fk-blue-text:#1D4A9E;--fk-blue-tint:#EAF1FD;--fk-brand-text:#5A420D;--fk-canvas:#FFFFFF;--fk-frame:#D6D5D1;--fk-hair:#D6D5D1;--fk-ink:#0B0B0C;--fk-ink2:#33332F;--fk-muted:#4D4C4A;--fk-rail:#6A6967;--fk-slate-soft:#CFCEC9;--fk-slate-strong:#6A6967;--fk-slate-text:#33332F;--fk-slate-tint:#F2F1EC;}
 .fk-f-blue-strong{fill:var(--fk-blue-strong)}.fk-s-blue-strong{stroke:var(--fk-blue-strong)}
 .fk-f-blue-text{fill:var(--fk-blue-text)}.fk-s-blue-text{stroke:var(--fk-blue-text)}
 .fk-f-blue-tint{fill:var(--fk-blue-tint)}.fk-s-blue-tint{stroke:var(--fk-blue-tint)}
@@ -101,14 +101,14 @@
 <text x="298.3" y="197.5" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-slate-text">address 0x20 to 0x27 and R</text>
 <text x="438.5" y="229.7" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-slate-text">ACK</text>
 <text x="531.9" y="229.7" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-slate-text">P</text>
-<text x="32" y="278" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">SCL</text>
+<text x="32" y="278" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">SCL</text>
 <rect x="294.3" y="255.6" width="8" height="34" rx="0" class="fk-f-canvas"/>
 <path d="M291.3 288.6 L297.3 256.6" fill="none" stroke-width="1.4" class="fk-s-ink2"/>
 <path d="M299.3 288.6 L305.3 256.6" fill="none" stroke-width="1.4" class="fk-s-ink2"/>
 <text x="111.4" y="307.9" font-size="14" font-weight="700" text-anchor="middle" class="fk-f-ink">tBUF</text>
 <text x="210.8" y="325.8" font-size="14" font-weight="700" class="fk-f-ink">tLOW</text>
 <text x="234.2" y="360" font-size="14" font-weight="700" class="fk-f-ink">tHIGH</text>
-<text x="32" y="394.4" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">SDA</text>
+<text x="32" y="394.4" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">SDA</text>
 <text x="204.8" y="394" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">b7</text>
 <text x="251.5" y="394" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">b6</text>
 <text x="345" y="394" font-size="14" font-weight="600" text-anchor="middle" class="fk-f-blue-text">b1</text>
@@ -122,59 +122,59 @@
 <text x="439.8" y="442.2" font-size="14" font-weight="700" class="fk-f-ink">tVD;ACK</text>
 <text x="514.5" y="476.4" font-size="14" font-weight="700" class="fk-f-ink">tSU;STO</text>
 <text x="32" y="505.9" font-size="17" font-weight="700" class="fk-f-ink">Timing values</text>
-<text x="32" y="542.2" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">fSCL</text>
+<text x="32" y="542.2" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">fSCL</text>
 <text x="608" y="542.2" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 0 · max 400 kHz</text>
 <text x="32" y="562.5" font-size="15" class="fk-f-ink2">SCL clock frequency</text>
 <text x="32" y="582.7" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="615.1" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tBUF</text>
+<text x="32" y="615.1" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tBUF</text>
 <text x="608" y="615.1" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 1.3 µs</text>
 <text x="32" y="635.4" font-size="15" class="fk-f-ink2">Bus free time between a STOP and a START condition</text>
 <text x="32" y="655.5" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="688" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tHD;STA</text>
+<text x="32" y="688" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tHD;STA</text>
 <text x="608" y="688" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 0.6 µs</text>
 <text x="32" y="708.2" font-size="15" class="fk-f-ink2">Hold time of a (repeated) START condition</text>
 <text x="32" y="728.4" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="760.8" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tLOW</text>
+<text x="32" y="760.8" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tLOW</text>
 <text x="608" y="760.8" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 1.3 µs</text>
 <text x="32" y="781.1" font-size="15" class="fk-f-ink2">LOW period of the SCL clock</text>
 <text x="32" y="801.2" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="833.7" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tHIGH</text>
+<text x="32" y="833.7" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tHIGH</text>
 <text x="608" y="833.7" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 0.6 µs</text>
 <text x="32" y="853.9" font-size="15" class="fk-f-ink2">HIGH period of the SCL clock</text>
 <text x="32" y="874.1" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="906.5" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tSU;DAT</text>
+<text x="32" y="906.5" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tSU;DAT</text>
 <text x="608" y="906.5" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 100 ns</text>
 <text x="32" y="926.8" font-size="15" class="fk-f-ink2">Data setup time</text>
 <text x="32" y="946.9" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="979.4" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tHD;DAT</text>
+<text x="32" y="979.4" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tHD;DAT</text>
 <text x="608" y="979.4" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 0 ns</text>
 <text x="32" y="999.6" font-size="15" class="fk-f-ink2">Data hold time</text>
 <text x="32" y="1019.8" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="1052.2" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tVD;ACK</text>
+<text x="32" y="1052.2" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tVD;ACK</text>
 <text x="608" y="1052.2" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">max 0.9 µs</text>
 <text x="32" y="1072.5" font-size="15" class="fk-f-ink2">SCL LOW to the acknowledge on SDA</text>
 <text x="32" y="1092.6" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="1125.1" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tVD;DAT</text>
+<text x="32" y="1125.1" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tVD;DAT</text>
 <text x="608" y="1125.1" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">max 0.9 µs</text>
 <text x="32" y="1145.3" font-size="15" class="fk-f-ink2">SCL LOW to SDA output valid</text>
 <text x="32" y="1165.5" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="1197.9" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tSU;STA</text>
+<text x="32" y="1197.9" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tSU;STA</text>
 <text x="608" y="1197.9" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 0.6 µs</text>
 <text x="32" y="1218.2" font-size="15" class="fk-f-ink2">Setup time of a repeated START condition</text>
 <text x="32" y="1238.3" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="1270.8" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tSU;STO</text>
+<text x="32" y="1270.8" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tSU;STO</text>
 <text x="608" y="1270.8" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 0.6 µs</text>
 <text x="32" y="1291" font-size="15" class="fk-f-ink2">Setup time of a STOP condition</text>
 <text x="32" y="1311.2" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="1343.6" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tr</text>
+<text x="32" y="1343.6" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tr</text>
 <text x="608" y="1343.6" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">min 20 · max 300 ns</text>
 <text x="32" y="1363.9" font-size="15" class="fk-f-ink2">Rise time of SDA and SCL</text>
 <text x="32" y="1384" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="1416.5" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tf</text>
+<text x="32" y="1416.5" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tf</text>
 <text x="608" y="1416.5" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">max 300 ns</text>
 <text x="32" y="1436.7" font-size="15" class="fk-f-ink2">Fall time of SDA and SCL</text>
 <text x="32" y="1456.9" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
-<text x="32" y="1489.3" font-size="15" font-weight="700" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tSP</text>
+<text x="32" y="1489.3" font-size="15" font-weight="700" font-family="'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace" class="fk-f-ink">tSP</text>
 <text x="608" y="1489.3" font-size="15" font-weight="700" text-anchor="end" class="fk-f-ink">max 50 ns</text>
 <text x="32" y="1509.5" font-size="15" class="fk-f-ink2">Spikes the input filter suppresses</text>
 <text x="32" y="1529.7" font-size="14" class="fk-f-muted">Datasheet 13 Dynamic characteristics, p. 32</text>
