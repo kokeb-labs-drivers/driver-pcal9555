@@ -63,6 +63,7 @@ static_assert(HasGetConfig<const pcal9555::PCAL9555<BarePort>&>);
 // --- NoDevice
 // --------------------------------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-016
 TEST_CASE("Nothing at the address is NoDevice with GetLastFailure, Bus without it") {
   {
     FullPort port;
@@ -132,6 +133,7 @@ TEST_CASE("A command byte the part NACKs is Bus, not NoDevice") {
 // --- Line modes (KB-CPP-116, KB-CPP-117)
 // ------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-003
 TEST_CASE("A floating, stuck or deaf bus never passes the start") {
   {
     FullPort port;
@@ -174,6 +176,7 @@ TEST_CASE("A floating, stuck or deaf bus never passes the start") {
   }
 }
 
+// Verifies: REQ-PCAL9555-016
 TEST_CASE(
     "After the start a stuck or floating line is an error on every read path, never a value") {
   for (const Line line : {Line::FloatHigh, Line::StuckLow}) {
@@ -272,6 +275,7 @@ TEST_CASE("GetLastInputs and GetLastOutput keep what the chip last reported, wit
 // --- Interrupt latch (KB-CPP-119)
 // ------------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-012
 TEST_CASE("Every interrupt status read is ORed into the latch until ClearLatchedInterrupts") {
   BarePort port;
   pcal9555::Config c = Pcal();

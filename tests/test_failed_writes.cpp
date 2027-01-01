@@ -43,6 +43,7 @@ pcal9555::Config Pcal() {
 
 // --- Configuration pair: an output rather than an input -----------------------------------------
 
+// Verifies: REQ-PCAL9555-015
 TEST_CASE("A failed direction write that arrived: the pin counts as an output, read before reuse") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port);
@@ -104,6 +105,7 @@ TEST_CASE("A failed write whose value is the power-up value reads as a reset (ac
 
 // --- Output pair: the written level -------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-015
 TEST_CASE("A failed output write: the copy holds the written level and Toggle reads first") {
   for (const bool arrived : {false, true}) {
     BarePort port;
@@ -338,6 +340,7 @@ TEST_CASE("ApplyConfig and EnsureInitialized make every register known again") {
   CHECK_EQ(port.state.transfers - before, 1);
 }
 
+// Verifies: REQ-PCAL9555-015
 TEST_CASE("Each read before reuse that fails is the call's error, and nothing is written") {
   // SetDirection: the unknown configuration pair cannot be read.
   {

@@ -18,6 +18,9 @@ this page states only what is specific to it. A change to anything here is a bre
 
 ## Promises
 
+The testable statements behind these promises, and the tests of each one:
+[Verification](verification.md).
+
 - The constructor is `noexcept`, stores the port, the address and the `Config`, does no I/O and cannot fail.
 - `EnsureInitialized()` is the only start-up call. Its first call validates the stored `Config` and the address
   (no I/O when either is wrong), brings the bus up, checks that a part answers (and, for a PCAL9555A, that the
