@@ -44,6 +44,7 @@ void MakePca9555(Port& port) {
 
 // --- Lifecycle -----------------------------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-001
 TEST_CASE("The constructor does no I/O") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, 0x23);
@@ -53,6 +54,7 @@ TEST_CASE("The constructor does no I/O") {
   CHECK_EQ(port.state.bus_up_calls, 0);
 }
 
+// Verifies: REQ-PCAL9555-001
 TEST_CASE("Every I/O call returns NotInitialized before EnsureInitialized") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port);
@@ -94,6 +96,7 @@ TEST_CASE("EnsureInitialized on a PCAL9555A also writes and reads back the Agile
   CHECK(port.state.max_len <= 2);
 }
 
+// Verifies: REQ-PCAL9555-004
 TEST_CASE("Config{} is the power-up state, so the start leaves a fresh chip unchanged") {
   BarePort port;
   const Pcal9555Model fresh;
@@ -109,6 +112,7 @@ TEST_CASE("Config{} is the power-up state, so the start leaves a fresh chip unch
   CHECK_EQ(pcal9555::DriveStrengthAll(DriveStrength::Full), reg::kDriveStrengthReset);
 }
 
+// Verifies: REQ-PCAL9555-004
 TEST_CASE("EnsureInitialized writes a whole configuration") {
   BarePort port;
   pcal9555::Config c = Pcal();
@@ -136,6 +140,7 @@ TEST_CASE("EnsureInitialized writes a whole configuration") {
   CHECK_EQ(io.GetConfig().input_mask, 0xFF00U);
 }
 
+// Verifies: REQ-PCAL9555-004
 TEST_CASE("A second EnsureInitialized does no I/O") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port);
@@ -147,6 +152,7 @@ TEST_CASE("A second EnsureInitialized does no I/O") {
   CHECK_EQ(port.state.bus_up_calls, bus_up);
 }
 
+// Verifies: REQ-PCAL9555-004
 TEST_CASE("After a failed start the next EnsureInitialized starts again from scratch") {
   BarePort port;
   port.state.bus_up_ok = false;
@@ -162,6 +168,7 @@ TEST_CASE("After a failed start the next EnsureInitialized starts again from scr
   CHECK(io.IsInitialized());
 }
 
+// Verifies: REQ-PCAL9555-002
 TEST_CASE("An invalid stored configuration is InvalidArgument without I/O, every time") {
   pcal9555::Config c{};
   c.variant = static_cast<Variant>(5); // NOLINT(clang-analyzer-optin.core.EnumCastOutOfRange)
@@ -206,6 +213,7 @@ TEST_CASE("ApplyConfig before the start only stores the configuration") {
   CHECK_EQ(port.state.chip.Pair(reg::kOutputPort0), 0x00FFU);
 }
 
+// Verifies: REQ-PCAL9555-005
 TEST_CASE("Deinitialize makes every pin an input and keeps the configuration") {
   BarePort port;
   pcal9555::Config c{};
@@ -221,6 +229,7 @@ TEST_CASE("Deinitialize makes every pin an input and keeps the configuration") {
   CHECK_EQ(io.ReadInputs().error, Error::NotInitialized);
 }
 
+// Verifies: REQ-PCAL9555-005
 TEST_CASE("A failed Deinitialize still leaves the driver uninitialised") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port);
@@ -232,6 +241,7 @@ TEST_CASE("A failed Deinitialize still leaves the driver uninitialised") {
 
 // --- Presence and identity -----------------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-002
 TEST_CASE("An address outside 0x20 to 0x27 is rejected before any I/O") {
   for (const uint8_t address : {uint8_t{0x1F}, uint8_t{0x28}, uint8_t{0x48}}) {
     BarePort port;
@@ -271,6 +281,7 @@ TEST_CASE("A port that cannot bring the bus up is Bus") {
   CHECK_EQ(port.state.transfers, 0);
 }
 
+// Verifies: REQ-PCAL9555-003
 TEST_CASE("A PCA9555 configured as a PCAL9555A fails the start before any write") {
   { // The documented behaviour: the Agile I/O command byte is NACKed.
     BarePort port;
@@ -289,6 +300,7 @@ TEST_CASE("A PCA9555 configured as a PCAL9555A fails the start before any write"
   }
 }
 
+// Verifies: REQ-PCAL9555-003
 TEST_CASE("Reserved bits of 0x4F reading 1 is DeviceIdMismatch") {
   BarePort port;
   port.state.chip.reserved_bits = 0x80;
@@ -297,6 +309,7 @@ TEST_CASE("Reserved bits of 0x4F reading 1 is DeviceIdMismatch") {
   CHECK(!io.IsInitialized());
 }
 
+// Verifies: REQ-PCAL9555-003
 TEST_CASE("An identity pattern that reads back as another value is DeviceIdMismatch") {
   FullPort port;
   port.state.chip.stuck_register = reg::kPolarityPort0 + 1; // reads 0x55 00, neither ones nor zeros
@@ -304,6 +317,7 @@ TEST_CASE("An identity pattern that reads back as another value is DeviceIdMisma
   CHECK_EQ(io.EnsureInitialized().error, Error::DeviceIdMismatch);
 }
 
+// Verifies: REQ-PCAL9555-003
 TEST_CASE("A register that does not hold what was written is DeviceIdMismatch") {
   for (const int stuck :
        {int{reg::kOutputPort0}, int{reg::kConfigPort0 + 1}, int{reg::kPullSelect0},
@@ -333,6 +347,7 @@ TEST_CASE("A PCAL9555A driven as a PCA9555 works with the shared registers") {
 
 // --- Validate and ApplyConfig --------------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-002
 TEST_CASE("Validate rejects values that are not enumerators") {
   pcal9555::Config c = Pcal();
   CHECK_EQ(pcal9555::Validate(c), Error::Ok);
@@ -346,6 +361,7 @@ TEST_CASE("Validate rejects values that are not enumerators") {
   CHECK_EQ(pcal9555::Validate(c), Error::InvalidArgument);
 }
 
+// Verifies: REQ-PCAL9555-011
 TEST_CASE("Validate refuses Agile I/O fields for a PCA9555") {
   CHECK_EQ(pcal9555::Validate({}), Error::Ok);
   pcal9555::Config c{};
@@ -402,6 +418,7 @@ TEST_CASE("ApplyConfig rejects a changed variant and invalid values before any I
   CHECK_EQ(port.state.transfers, before);
 }
 
+// Verifies: REQ-PCAL9555-014
 TEST_CASE("ApplyConfig reports a register that does not take the value") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port);
@@ -413,6 +430,7 @@ TEST_CASE("ApplyConfig reports a register that does not take the value") {
            Error::WriteMismatch); // started: a lost write, not another part
 }
 
+// Verifies: REQ-PCAL9555-015
 TEST_CASE("A failed ApplyConfig leaves the riskier configuration, read before it is built on") {
   BarePort port;
   pcal9555::Config start{};
@@ -434,6 +452,7 @@ TEST_CASE("A failed ApplyConfig leaves the riskier configuration, read before it
 
 // --- Pins ----------------------------------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-006
 TEST_CASE("SetDirection and SetOutputs change only the pins in the mask") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port);
@@ -452,6 +471,7 @@ TEST_CASE("SetDirection and SetOutputs change only the pins in the mask") {
   CHECK_EQ(port.state.chip.Pair(reg::kOutputPort0), 0xEFFFU);
 }
 
+// Verifies: REQ-PCAL9555-006
 TEST_CASE("WriteOutputs and ToggleOutputs") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port);
@@ -464,6 +484,7 @@ TEST_CASE("WriteOutputs and ToggleOutputs") {
   CHECK_EQ(io.GetConfig().output_high_mask, 0x8000U);
 }
 
+// Verifies: REQ-PCAL9555-009
 TEST_CASE("A mask of 0 or a pin out of range is InvalidArgument without I/O") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, Pcal());
@@ -489,6 +510,7 @@ TEST_CASE("A mask of 0 or a pin out of range is InvalidArgument without I/O") {
   CHECK_EQ(port.state.transfers, before);
 }
 
+// Verifies: REQ-PCAL9555-008
 TEST_CASE("ReadInputs and ReadPin return the pin levels, outputs included") {
   BarePort port;
   pcal9555::Config c{};
@@ -506,6 +528,7 @@ TEST_CASE("ReadInputs and ReadPin return the pin levels, outputs included") {
   CHECK_EQ(io.ReadPin(15).value, false);
 }
 
+// Verifies: REQ-PCAL9555-008
 TEST_CASE("Polarity inversion inverts how input pins read") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port);
@@ -519,6 +542,7 @@ TEST_CASE("Polarity inversion inverts how input pins read") {
 
 // --- Agile I/O -----------------------------------------------------------------------------------
 
+// Verifies: REQ-PCAL9555-011
 TEST_CASE("Every Agile I/O call is Unsupported without I/O on a PCA9555") {
   BarePort port;
   MakePca9555(port);
@@ -534,6 +558,7 @@ TEST_CASE("Every Agile I/O call is Unsupported without I/O on a PCA9555") {
   CHECK_EQ(port.state.transfers, before);
 }
 
+// Verifies: REQ-PCAL9555-010
 TEST_CASE("SetDriveStrength writes two bits per pin across both pairs") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, Pcal());
@@ -548,6 +573,7 @@ TEST_CASE("SetDriveStrength writes two bits per pin across both pairs") {
   CHECK_EQ(io.GetConfig().drive_strength_codes, 0xFFFB'3FFCU);
 }
 
+// Verifies: REQ-PCAL9555-010
 TEST_CASE("SetPull selects before it enables, and None only disconnects") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, Pcal());
@@ -565,6 +591,7 @@ TEST_CASE("SetPull selects before it enables, and None only disconnects") {
   CHECK_EQ(port.state.chip.Pair(reg::kPullEnable0), 0xFFFDU);
 }
 
+// Verifies: REQ-PCAL9555-010
 TEST_CASE("Interrupts: masked at power-up, raised by an unmasked input, cleared by reading") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, Pcal());
@@ -585,6 +612,7 @@ TEST_CASE("Interrupts: masked at power-up, raised by an unmasked input, cleared 
   CHECK_EQ(io.GetConfig().interrupt_mask, 0xFFFFU);
 }
 
+// Verifies: REQ-PCAL9555-010
 TEST_CASE("A latched input keeps the level that raised the interrupt until it is read") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, Pcal());
@@ -603,6 +631,7 @@ TEST_CASE("A latched input keeps the level that raised the interrupt until it is
   CHECK_EQ(io.GetConfig().input_latch_mask, 0U);
 }
 
+// Verifies: REQ-PCAL9555-010
 TEST_CASE("Open-drain outputs only pull low and let a high float to the external level") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, Pcal());
@@ -653,6 +682,7 @@ TEST_CASE("ReadOutputLatch, ReadInputMask and ReadPolarityInversion read what th
   CHECK_EQ(io.ReadOutputLatch().error, Error::Bus);
 }
 
+// Verifies: REQ-PCAL9555-014
 TEST_CASE("A write the chip acknowledges but loses is reported as WriteMismatch") {
   // An acknowledge carries no checksum, and the data sheet allows for data corruption (PCAL9555A
   // section 8.3); the output port reads back what it holds (6.2.3). Verify::ReadBack catches a
@@ -670,6 +700,7 @@ TEST_CASE("A write the chip acknowledges but loses is reported as WriteMismatch"
   CHECK_EQ(port.state.chip.Pair(reg::kOutputPort0), 0xFEFF);
 }
 
+// Verifies: REQ-PCAL9555-014
 TEST_CASE("With Verify::ReadBack, every setter verifies its write") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, Pcal());
@@ -762,6 +793,7 @@ TEST_CASE("By default no pin write is read back: each call sends only its writes
   CHECK_EQ(io.ReadOutputLatch().value, 0x1235U); // the chip kept the old levels
 }
 
+// Verifies: REQ-PCAL9555-009
 TEST_CASE("A Verify value that is not an enumerator is InvalidArgument, with no I/O") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, Pcal());

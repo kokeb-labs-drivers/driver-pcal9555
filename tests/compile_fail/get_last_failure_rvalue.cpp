@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Kokeb Labs
+// Verifies: REQ-PCAL9555-017
 /**
  * @file get_last_failure_rvalue.cpp
  * @brief Must NOT compile: a GetLastFailure hook that takes an rvalue reference could never report

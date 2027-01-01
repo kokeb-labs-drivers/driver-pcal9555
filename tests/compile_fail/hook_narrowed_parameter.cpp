@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Kokeb Labs
+// Verifies: REQ-PCAL9555-017
 /**
  * @file hook_narrowed_parameter.cpp
  * @brief Must NOT compile: a WriteRead hook with a narrower length would truncate reads, so the

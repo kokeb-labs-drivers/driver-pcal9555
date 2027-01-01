@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Kokeb Labs
+// Verifies: REQ-PCAL9555-017
 /**
  * @file log_one_argument.cpp
  * @brief Must NOT compile: a Log hook without the level is rejected, not silently ignored

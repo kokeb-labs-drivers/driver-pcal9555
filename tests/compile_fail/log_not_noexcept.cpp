@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Kokeb Labs
+// Verifies: REQ-PCAL9555-017
 /**
  * @file log_not_noexcept.cpp
  * @brief Must NOT compile: an optional Log hook that is not noexcept is rejected, not ignored

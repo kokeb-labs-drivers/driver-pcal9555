@@ -78,6 +78,7 @@ TEST_CASE("The model resets on its own after the scheduled number of transaction
 
 // --- P1: no setter turns pins back on after a reset ----------------------------------------------
 
+// Verifies: REQ-PCAL9555-013
 TEST_CASE("After a power-on reset SetDirection returns DeviceReset and turns no output on") {
   BarePort port;
   port.state.chip.SetExternal(0x0000); // the loads pull the lines low
@@ -111,6 +112,7 @@ TEST_CASE("SetDirection with Verify::ReadBack also reports the reset instead of 
   CHECK_EQ(port.state.chip.Levels(), 0x0000U);
 }
 
+// Verifies: REQ-PCAL9555-007
 TEST_CASE("A reset between the check and the writes still turns no pin on at the reset level") {
   // The check read sees the chip intact; the supply dips right after it. SetDirection then writes
   // 0x4F, the output pair and the configuration pair from the copy, in that order (section
@@ -143,6 +145,7 @@ TEST_CASE("A reset between the check and the writes still turns no pin on at the
   CHECK(!io2.IsInitialized());
 }
 
+// Verifies: REQ-PCAL9555-007
 TEST_CASE("On a PCA9555 SetDirection writes the output pair before the configuration pair") {
   BarePort port;
   MakePca9555(port);
@@ -160,6 +163,7 @@ TEST_CASE("On a PCA9555 SetDirection writes the output pair before the configura
   CHECK_EQ(port.state.chip.Levels() & 0x00FFU, 0x0000U);
 }
 
+// Verifies: REQ-PCAL9555-007
 TEST_CASE("SetDirection sends 0x4F, the output pair and the configuration pair, then reads back") {
   BarePort port;
   pcal9555::PCAL9555<BarePort> io(port, pcal9555::kI2cAddress, LoadsOff());
@@ -190,6 +194,7 @@ TEST_CASE("SetDirection sends 0x4F, the output pair and the configuration pair, 
   CHECK(io.IsInitialized());
 }
 
+// Verifies: REQ-PCAL9555-013
 TEST_CASE("CheckForReset reads one register and finds a reset in every part of the copy") {
   struct Case {
     const char* what;
@@ -325,6 +330,7 @@ TEST_CASE("A setter of the only register off its power-up value repairs either c
   }
 }
 
+// Verifies: REQ-PCAL9555-013
 TEST_CASE("Every setter of a sentinel register reports the reset before writing") {
   struct Case {
     const char* what;
@@ -436,6 +442,7 @@ TEST_CASE("The auditor's sequence: a reset, then SetDirection on an unrelated pi
 
 // --- P2: the input read does not lose the interrupt status ---------------------------------------
 
+// Verifies: REQ-PCAL9555-012
 TEST_CASE("With interrupts unmasked, an input read first latches the interrupt status") {
   BarePort port;
   pcal9555::Config c{};

@@ -133,10 +133,12 @@ void SweepEverything() {
 
 } // namespace
 
+// Verifies: REQ-PCAL9555-016
 TEST_CASE("Every transfer of every operation can fail and is reported as Bus (BarePort)") {
   SweepEverything<BarePort>();
 }
 
+// Verifies: REQ-PCAL9555-016
 TEST_CASE("Every transfer of every operation can fail and is reported as Bus (FullPort)") {
   SweepEverything<FullPort>();
 }

@@ -1,0 +1,234 @@
+---
+# What this driver promises, one testable statement per entry. Written by hand; everything else is generated from it:
+# docs/verification.md and the promises of docs/contract.md (ci-tools tools/traceability, docs/testing.md).
+#
+# - Tests carry the ids: // Verifies: REQ-PCAL9555-001 above a TEST_CASE; safety requirements also need
+#   // Implements: REQ-PCAL9555-001 in inc/ or src/.
+# - When the meaning of an entry changes, raise its version. Every tag must then name it (REQ-PCAL9555-001@2), so each
+#   test is looked at again. An id is never reused: a dropped entry stays, with status superseded.
+# - status: only the owner sets approved, together with approval.by and approval.date.
+# - safety: true when a failure can hand the caller a wrong pin state that looks right, or drive or reconfigure a pin
+#   unasked.
+#
+# Datasheet: NXP PCAL9555A Rev. 2.2 and NXP PCA9555 Rev. 10.
+schema: kokeb.requirements/1
+component: PCAL9555
+approval:
+  by: null
+  date: null
+
+requirements:
+  # --- Start and stop ---
+  - id: REQ-PCAL9555-001
+    version: 1
+    topic: Start and stop
+    text: >-
+      The constructor does no I/O, and before a successful `EnsureInitialized()` every call that touches the chip
+      returns `NotInitialized` and sends nothing.
+    source: >-
+      Design decision (Kokeb Labs driver standard)
+    safety: true
+    failure: >-
+      A pin is driven or reconfigured before the application started the chip.
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-002
+    version: 1
+    topic: Start and stop
+    text: >-
+      An invalid `Config`, or an address outside 0x20 to 0x27, returns an error before any bus traffic.
+    source: >-
+      PCAL9555A data sheet, 6.1 (device address), p. 5; design decision
+    safety: false
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-003
+    version: 1
+    topic: Start and stop
+    text: >-
+      `EnsureInitialized()` fails with no part, a floating, stuck or deaf bus, a register that does not read back
+      what was written, or a PCA9555 configured as a PCAL9555A.
+    source: >-
+      PCAL9555A data sheet, 6.2 (registers), Table 4, pp. 5-6; design decision (the part has no ID register)
+    safety: true
+    failure: >-
+      A missing or different part is accepted and its readings are taken as pin states.
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-004
+    version: 1
+    topic: Start and stop
+    text: >-
+      A successful start leaves every register the driver owns equal to the `Config`, and a later call returns
+      `Ok` with no I/O. `Config{}` equals the power-up values, so it changes nothing on a fresh chip.
+    source: >-
+      PCAL9555A data sheet, Table 4 (power-up defaults), p. 6
+    safety: true
+    failure: >-
+      A pin comes up with another direction or level than configured.
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-005
+    version: 1
+    topic: Start and stop
+    text: >-
+      `Deinitialize()` makes every pin a high-impedance input and leaves the driver uninitialised, also when that
+      write fails.
+    source: >-
+      PCAL9555A data sheet, 6.2.5 (configuration register pair), p. 7
+    safety: true
+    failure: >-
+      A load stays driven after the application stopped the driver.
+    verify: [test]
+    status: proposed
+
+  # --- Pins ---
+  - id: REQ-PCAL9555-006
+    version: 1
+    topic: Pins
+    text: >-
+      `SetDirection()`, `SetOutputs()` and `ToggleOutputs()` change the pins in their mask and no other pin;
+      `WriteOutputs()` sets every output latch to the given levels.
+    source: >-
+      PCAL9555A data sheet, 6.2.3 to 6.2.5, p. 7
+    safety: true
+    failure: >-
+      Another pin switches.
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-007
+    version: 1
+    topic: Pins
+    text: >-
+      `SetDirection()` writes the output mode and the output levels before it turns a pin into an output.
+    source: >-
+      PCAL9555A data sheet, 6.2.12 (output port configuration), p. 12
+    safety: true
+    failure: >-
+      A new output drives the wrong level or mode for a moment.
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-008
+    version: 1
+    topic: Pins
+    text: >-
+      `ReadInputs()` and `ReadPin()` return the levels at the pins, with the polarity inversion applied.
+    source: >-
+      PCAL9555A data sheet, 6.2.2 and 6.2.4, p. 7
+    safety: false
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-009
+    version: 1
+    topic: Pins
+    text: >-
+      A mask of 0, a pin above 15 or a value that is not an enumerator returns `InvalidArgument` and sends
+      nothing.
+    source: >-
+      Design decision (Kokeb Labs driver standard)
+    safety: false
+    verify: [test]
+    status: proposed
+
+  # --- Agile I/O ---
+  - id: REQ-PCAL9555-010
+    version: 1
+    topic: Agile I/O
+    text: >-
+      The drive strength, pull resistor, input latch, interrupt mask and output mode calls set the requested pins
+      or port of a PCAL9555A.
+    source: >-
+      PCAL9555A data sheet, 6.2.6 to 6.2.12, pp. 9-12
+    safety: false
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-011
+    version: 1
+    topic: Agile I/O
+    text: >-
+      On a driver configured for the PCA9555, every Agile I/O call returns `Unsupported` and sends nothing, and a
+      `Config` with an Agile I/O field off its power-up value is refused.
+    source: >-
+      PCA9555 data sheet (no Agile I/O registers); design decision
+    safety: false
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-012
+    version: 1
+    topic: Agile I/O
+    text: >-
+      With an unmasked input, reading the inputs first reads the interrupt status, so no interrupt source is lost;
+      the sources stay latched until `ClearLatchedInterrupts()`.
+    source: >-
+      PCAL9555A data sheet, 6.2.11 and 6.5, pp. 12 and 14
+    safety: true
+    failure: >-
+      An input change is cleared by the read and the application never learns of it.
+    verify: [test]
+    status: proposed
+
+  # --- Faults ---
+  - id: REQ-PCAL9555-013
+    version: 1
+    topic: Faults
+    text: >-
+      `CheckForReset()`, `SetDirection()`, `ApplyConfig()` and a setter about to rewrite the checked register
+      return `DeviceReset` after a power-on reset, write nothing and leave the driver uninitialised.
+    source: >-
+      PCAL9555A data sheet, 6.4 (power-on reset), p. 13
+    safety: true
+    failure: >-
+      Outputs are switched on a chip that silently lost its configuration.
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-014
+    version: 1
+    topic: Faults
+    text: >-
+      With `Verify::ReadBack`, and always in `ApplyConfig()`, a write the chip acknowledged and lost returns
+      `WriteMismatch`.
+    source: >-
+      PCAL9555A data sheet, 7.2 (reading the port registers), p. 14; design decision (opt-in)
+    safety: true
+    failure: >-
+      A lost write is reported as done.
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-015
+    version: 1
+    topic: Faults
+    text: >-
+      After a failed write the driver treats the register as unknown and reads it before a call builds on it.
+    source: >-
+      Design decision
+    safety: true
+    failure: >-
+      A later call writes back a stale copy and changes pins.
+    verify: [test]
+    status: proposed
+  - id: REQ-PCAL9555-016
+    version: 1
+    topic: Faults
+    text: >-
+      Every failed port transfer is an error, `NoDevice` when the port reports an address NACK and `Bus`
+      otherwise; a failed read returns no pin value.
+    source: >-
+      Design decision (Kokeb Labs driver standard)
+    safety: true
+    failure: >-
+      A failed read is taken as a pin state.
+    verify: [test]
+    status: proposed
+
+  # --- Errors and port ---
+  - id: REQ-PCAL9555-017
+    version: 1
+    topic: Errors and port
+    text: >-
+      A port that lacks a required hook, or has a hook with the wrong signature or without `noexcept`, does not
+      compile. The log and failure-report hooks are optional.
+    source: >-
+      Design decision (Kokeb Labs driver standard)
+    safety: false
+    verify: [test]
+    status: proposed

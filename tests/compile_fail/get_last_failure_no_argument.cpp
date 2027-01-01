@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Kokeb Labs
+// Verifies: REQ-PCAL9555-017
 /**
  * @file get_last_failure_no_argument.cpp
  * @brief Must NOT compile: a GetLastFailure hook with another parameter list is rejected, not

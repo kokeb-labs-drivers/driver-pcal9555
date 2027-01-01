@@ -22,6 +22,7 @@ Result<void> PCAL9555<Port>::EnsureInitialized() noexcept {
   return initialize();
 }
 
+// Implements: REQ-PCAL9555-004
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::initialize() noexcept {
   if (const Error e = Validate(config_); e != Error::Ok) {
@@ -49,6 +50,7 @@ Result<void> PCAL9555<Port>::initialize() noexcept {
   return Result<void>::Success();
 }
 
+// Implements: REQ-PCAL9555-005
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::Deinitialize() noexcept {
   if (!initialized_) {
@@ -70,6 +72,7 @@ Result<void> PCAL9555<Port>::Deinitialize() noexcept {
 // which changes nothing but how inputs read, and must read back: an active answer that a floating,
 // stuck or deaf bus cannot give, whatever the Config holds (KB-CPP-117). writeAll() then writes
 // the configured polarity, and verifyAll() reads every register back.
+// Implements: REQ-PCAL9555-003
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::checkPresence() noexcept {
   if (auto r = readPair(reg::kInputPort0); !r) {
@@ -107,6 +110,7 @@ Result<void> PCAL9555<Port>::checkPresence() noexcept {
 // Order: the Agile I/O bank first, so that the output stage (0x4F) and the pull resistors are in
 // place before a pin turns into an output (section 6.2.12 recommends 0x4F before 0x06/0x07); then
 // the output values before the directions, so that a new output starts at its configured level.
+// Implements: REQ-PCAL9555-004
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::writeAll(const Config& c, uint8_t& failed) noexcept {
   if (isAgile()) {
@@ -184,6 +188,7 @@ Result<void> PCAL9555<Port>::verifyAll(const Config& c) noexcept {
   return r;
 }
 
+// Implements: REQ-PCAL9555-003
 template <I2cPort Port>
 template <std::size_t N>
 Result<void> PCAL9555<Port>::verifyPairs(const std::array<detail::PairValue, N>& pairs) noexcept {
@@ -240,6 +245,7 @@ Result<void> PCAL9555<Port>::ApplyConfig(const Config& config) noexcept {
 // Pins
 // -------------------------------------------------------------------------------------------------
 
+// Implements: REQ-PCAL9555-006
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::SetDirection(uint16_t mask, Direction direction,
                                           Verify verify) noexcept {
@@ -281,6 +287,7 @@ Result<void> PCAL9555<Port>::SetDirection(uint16_t mask, Direction direction,
 }
 
 // The output stage and levels from the copy: 0x4F (PCAL9555A), then the output pair.
+// Implements: REQ-PCAL9555-007
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::writeStage() noexcept {
   if (isAgile()) {
@@ -291,6 +298,7 @@ Result<void> PCAL9555<Port>::writeStage() noexcept {
   return writePair(reg::kOutputPort0, config_.output_high_mask);
 }
 
+// Implements: REQ-PCAL9555-006
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::SetOutputs(uint16_t mask, bool high, Verify verify) noexcept {
   if (auto r = checkCall(mask, false, verify); !r) {
@@ -315,6 +323,7 @@ Result<void> PCAL9555<Port>::WriteOutputs(uint16_t high_mask, Verify verify) noe
   return storeMask(reg::kOutputPort0, &Config::output_high_mask, high_mask, verify);
 }
 
+// Implements: REQ-PCAL9555-006
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::ToggleOutputs(uint16_t mask, Verify verify) noexcept {
   if (auto r = checkCall(mask, false, verify); !r) {
@@ -487,6 +496,7 @@ Result<void> PCAL9555<Port>::SetOutputMode(Bank bank, OutputMode mode, Verify ve
 // Register access
 // -------------------------------------------------------------------------------------------------
 
+// Implements: REQ-PCAL9555-001
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::checkCall(uint16_t mask, bool agile, Verify verify) const noexcept {
   if (!initialized_) {
@@ -534,6 +544,7 @@ Result<void> PCAL9555<Port>::CheckForReset() noexcept {
 // The chip has no reset flag: a register whose copy differs from its power-up value and that
 // reads its power-up value shows the reset. Nothing is written; the next EnsureInitialized()
 // writes the copy again in the datasheet's order.
+// Implements: REQ-PCAL9555-013
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::checkReset() noexcept {
   const detail::ResetSentinel sentinel =
@@ -577,6 +588,7 @@ Result<void> PCAL9555<Port>::guardWrite(uint8_t first, uint8_t second) noexcept 
 // A write whose transfer failed may still have reached the chip (a NACK or a lost ACK after the
 // bytes): the copy takes the riskier of the old and the asked value and the register is unknown.
 // An address NACK (NoDevice) is the one failure that proves no byte arrived: the copy stays.
+// Implements: REQ-PCAL9555-015
 template <I2cPort Port>
 void PCAL9555<Port>::markFailed(const Config& asked, uint8_t reg, Error error) noexcept {
   if (error == Error::NoDevice) {
@@ -597,6 +609,7 @@ void PCAL9555<Port>::forget(uint8_t reg) noexcept {
 // EnsureInitialized() writes the copy again. That is also the reading when the failed write's old
 // or new value was the power-up value: a one-time false DeviceReset, the price of a rule that
 // needs no record of what the write may have left. Any other value is adopted.
+// Implements: REQ-PCAL9555-015
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::resolve(uint8_t reg) noexcept {
   if (!isUncertain(reg)) {
@@ -663,6 +676,7 @@ Result<void> PCAL9555<Port>::prepare(uint8_t first, uint8_t second) noexcept {
 
 // Reading an input port clears its interrupt and its status bits (sections 6.2.11, 6.5), so with
 // an input that can interrupt, the status goes into the latch first (handbook KB-CPP-119).
+// Implements: REQ-PCAL9555-012
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::noteInterrupts() noexcept {
   const uint32_t armed =
@@ -705,6 +719,7 @@ Result<void> PCAL9555<Port>::storeDrive(uint8_t reg, uint32_t codes, uint16_t va
   return Result<void>::Success();
 }
 
+// Implements: REQ-PCAL9555-016
 template <I2cPort Port>
 Result<uint16_t> PCAL9555<Port>::readPair(uint8_t reg) noexcept {
   std::array<uint8_t, 2> bytes{};
@@ -716,6 +731,7 @@ Result<uint16_t> PCAL9555<Port>::readPair(uint8_t reg) noexcept {
   return Result<uint16_t>::Success(value);
 }
 
+// Implements: REQ-PCAL9555-016
 template <I2cPort Port>
 Result<uint8_t> PCAL9555<Port>::readByte(uint8_t reg) noexcept {
   std::array<uint8_t, 1> byte{};
@@ -766,6 +782,7 @@ void PCAL9555<Port>::noteByte(uint8_t reg, uint8_t value) noexcept {
   }
 }
 
+// Implements: REQ-PCAL9555-014
 template <I2cPort Port>
 Result<void> PCAL9555<Port>::writePairChecked(uint8_t reg, uint16_t value, Verify verify) noexcept {
   if (auto r = writePair(reg, value); !r || (verify == Verify::None)) {
